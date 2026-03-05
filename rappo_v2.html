@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>라포(Rappo) 상세페이지 기획안 + 카피 초안</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1A5BFF;
+    --dark: #0D0F1A;
+    --gray: #6B7280;
+    --lightgray: #F4F6FA;
+    --white: #FFFFFF;
+    --accent: #FF4B4B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #f9fafb;
+    color: var(--dark);
+    line-height: 1.7;
+  }
+
+  /* ────────── LAYOUT ────────── */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* ────────── META TOP ────────── */
+  .meta-top {
+    background: var(--dark);
+    color: #fff;
+    padding: 18px 28px;
+    border-radius: 12px;
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .meta-top .badge {
+    background: var(--blue);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .meta-top p {
+    font-size: 13px;
+    color: #aab0bf;
+  }
+  .meta-top strong { color: #fff; }
+
+  /* ────────── SECTION WRAPPER ────────── */
+  .section {
+    background: #fff;
+    border-radius: 16px;
+    padding: 40px 44px;
+    margin-bottom: 24px;
+    border: 1px solid #e8eaf0;
+    position: relative;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    background: #EEF3FF;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+
+  .section-num {
+    display: inline-block;
+    background: var(--dark);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 22px;
+  }
+
+  h2.section-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--dark);
+    line-height: 1.35;
+    margin-bottom: 12px;
+  }
+
+  h3.sub-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 24px 0 8px;
+  }
+
+  p.desc {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.8;
+  }
+
+  /* ────────── COPY BLOCK ────────── */
+  .copy-block {
+    background: #F4F6FA;
+    border-left: 4px solid var(--blue);
+    border-radius: 0 10px 10px 0;
+    padding: 18px 22px;
+    margin-top: 16px;
+  }
+
+  .copy-block .copy-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--blue);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .copy-block .headline {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--dark);
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .copy-block .body-copy {
+    font-size: 13.5px;
+    color: #444;
+    line-height: 1.85;
+  }
+
+  .copy-block .body-copy em {
+    color: var(--blue);
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  /* ────────── STAT ROW ────────── */
+  .stat-row {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .stat-card {
+    flex: 1;
+    min-width: 140px;
+    background: var(--dark);
+    color: #fff;
+    border-radius: 14px;
+    padding: 20px 18px;
+    text-align: center;
+  }
+
+  .stat-card .num {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--blue);
+    line-height: 1.1;
+  }
+
+  .stat-card .num span {
+    font-size: 18px;
+  }
+
+  .stat-card .label {
+    font-size: 12px;
+    color: #8892a4;
+    margin-top: 6px;
+  }
+
+  /* ────────── PAIN POINTS ────────── */
+  .pain-list {
+    list-style: none;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pain-list li {
+    background: #fff5f5;
+    border: 1px solid #ffd6d6;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: #333;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .pain-list li::before {
+    content: "😤";
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ────────── FEATURE LIST ────────── */
+  .feature-list {
+    list-style: none;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .feature-list li {
+    background: #f0f4ff;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 14px;
+    color: #222;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .feature-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--blue);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .feature-list li strong {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  /* ────────── COMPARE TABLE ────────── */
+  .compare-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 16px;
+    font-size: 13px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e0e4ef;
+  }
+
+  .compare-table thead th {
+    background: var(--dark);
+    color: #fff;
+    padding: 14px 16px;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .compare-table thead th:first-child {
+    text-align: left;
+  }
+
+  .compare-table thead th.highlight {
+    background: var(--blue);
+  }
+
+  .compare-table tbody tr:nth-child(even) td {
+    background: #f7f9ff;
+  }
+
+  .compare-table tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e8eaf0;
+    text-align: center;
+    color: #444;
+    background: #fff;
+  }
+
+  .compare-table tbody td:first-child {
+    text-align: left;
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  .compare-table tbody td.rappo-col {
+    color: var(--blue);
+    font-weight: 700;
+    background: #eef3ff;
+  }
+
+  .check { color: var(--blue); font-weight: 900; font-size: 16px; }
+  .cross { color: #ccc; font-size: 16px; }
+
+  /* ────────── CTA ────────── */
+  .cta-section {
+    background: linear-gradient(135deg, #0D0F1A 0%, #1a2a5e 100%);
+    border-radius: 20px;
+    padding: 48px 44px;
+    text-align: center;
+    color: #fff;
+    margin-top: 32px;
+  }
+
+  .cta-section h2 {
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  .cta-section p {
+    font-size: 14px;
+    color: #8892a4;
+    margin-bottom: 28px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--blue);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 16px 40px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .cta-btn:hover { background: #0047e1; }
+
+  .cta-note {
+    font-size: 12px;
+    color: #5a6480;
+    margin-top: 16px;
+  }
+
+  /* ────────── QUOTE ────────── */
+  .quote-box {
+    background: #fff;
+    border: 2px solid var(--blue);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-top: 16px;
+    position: relative;
+  }
+
+  .quote-box::before {
+    content: '"';
+    font-size: 80px;
+    color: #e8eeff;
+    position: absolute;
+    top: -10px;
+    left: 16px;
+    line-height: 1;
+    font-family: Georgia, serif;
+  }
+
+  .quote-box p {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.65;
+    position: relative;
+    z-index: 1;
+  }
+
+  .quote-box .quote-source {
+    font-size: 12px;
+    color: var(--gray);
+    font-weight: 400;
+    margin-top: 8px;
+  }
+
+  /* ────────── DIVIDER ────────── */
+  .divider {
+    height: 1px;
+    background: #e8eaf0;
+    margin: 28px 0;
+  }
+
+  /* ────────── HIGHLIGHT TEXT ────────── */
+  .hl { color: var(--blue); }
+  .hl-red { color: var(--accent); }
+
+  /* ────────── ARROW FLOW ────────── */
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .flow-item {
+    background: #f0f4ff;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dark);
+    text-align: center;
+    flex: 1;
+    min-width: 100px;
+  }
+
+  .flow-arrow {
+    font-size: 20px;
+    color: var(--blue);
+    flex-shrink: 0;
+  }
+
+  /* ────────── PAGE HEADER ────────── */
+  .page-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .page-header .tag {
+    display: inline-block;
+    background: var(--blue);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+
+  .page-header h1 {
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.3;
+    color: var(--dark);
+    margin-bottom: 12px;
+  }
+
+  .page-header p {
+    font-size: 14px;
+    color: var(--gray);
+  }
+
+  @media (max-width: 600px) {
+    .section { padding: 28px 20px; }
+    .stat-card .num { font-size: 28px; }
+    h2.section-title { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="tag">🏋️ 헬스장 · PT센터 원장님께</div>
+    <h1>강사가 나가도<br>회원은 절대 안 나가는 센터</h1>
+    <p>400개+ 센터가 선택한 회원 관리 솔루션, 라포(Rappo)</p>
+  </div>
+
+  <!-- ── SECTION 1: HOOK ── -->
+  <div class="section">
+    <div class="section-label"><span class="section-num">1</span> 지금 이 상황, 혹시 익숙하지 않으신가요?</div>
+
+    <div class="copy-block">
+      <div class="copy-label">💬 많은 센터 원장님들의 이야기</div>
+      <div class="headline">
+        강사가 나가면 회원도 함께 나갑니까?<br>
+        <span class="hl">그게 지금 대표님 센터 얘기 아닌가요.</span>
+      </div>
+      <div class="body-copy">
+        열심히 키워온 센터인데,<br>
+        정작 회원 정보는 강사 핸드폰 안에 있고<br>
+        PT 수업이 어떻게 돌아가는지 대표님은 모릅니다.<br><br>
+        <em>라포</em>는 그 구조를 바꿉니다.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: PAIN POINTS ── -->
+  <div class="section">
+    <div class="section-label"><span class="section-num">2</span> 혹시 이런 상황, 한 번이라도 있으셨나요?</div>
+
+    <div class="copy-block">
+      <div class="copy-label">💬 실제 센터 원장님들의 고민</div>
+      <div class="headline">혹시 이런 상황, 한 번이라도 있으셨나요?</div>
+      <ul class="pain-list" style="margin-top:14px;">
+        <li>강사가 그만두면서 담당 회원들 연락처를 갖고 나간 적이 있다</li>
+        <li>회원이 환불을 요청했는데 이유를 들어보니 몇 달 전부터 불만이었다</li>
+        <li>어떤 강사가 진짜 잘하는지 감이 아닌 데이터로는 알 방법이 없다</li>
+        <li>매달 정산할 때마다 강사들이랑 수업 수 가지고 실랑이가 벌어진다</li>
+        <li>PT 수업 취소가 왜 이렇게 많은지 원인을 몰라서 손 놓고 있다</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── SECTION 3: AGITATION ── -->
+  <div class="section">
+    <div class="section-label"><span class="section-num">3</span> 지금 바꿔야 하는 이유</div>
+
+    <div class="copy-block">
+      <div class="copy-label">💬 팩트로 말합니다</div>
+      <div class="headline">가장 무서운 건 강사가 나가는 게 아닙니다</div>
+      <div class="body-copy">
+        강사가 관리를 대충 해서<br>
+        회원이 <em>소리 없이 떠나는 것</em>입니다.<br><br>
+        환불 요청이 오면 이미 늦습니다.<br>
+        재등록 마감이 지나면 이미 늦습니다.<br>
+        불만이 입소문이 나면 이미 늦습니다.<br><br>
+        대표님이 알아챘을 때는<br>
+        항상 한 발이 늦었습니다.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 4: SOLUTION ── -->
+  <div class="section">
+    <div class="section-label"><span class="section-num">4</span> 라포가 뭔가요?</div>
+
+    <div class="copy-block">
+      <div class="copy-label">💡 솔루션 소개</div>
+      <div class="headline">라포는 강사의 앱이 아닙니다.<br><span class="hl">센터 대표의 경영 도구입니다.</span></div>
+      <div class="body-copy">
+        강사에게 맡겨두던 회원 관리를<br>
+        이제 <em>대표님이 직접 통제</em>하세요.<br><br>
+        1회차 수업부터 마지막 회차까지<br>
+        회원의 반응, 강사의 성과, 취소 사유까지<br>
+        모든 데이터가 대표님 화면에 들어옵니다.
+      </div>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-item">회원 리뷰 자동 수집</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">강사 성과 분석</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">재등록율 상승</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">매출 안정화</div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 5: STATS ── -->
+  <div class="section">
+    <div class="section-label"><span class="section-num">5</span> 숫자로 증명합니다</div>
+
+    <div class="copy-block">
+      <div class="copy-label">📊 라포 도입 센터 실제 데이터</div>
+      <div class="headline">라포를 도입한 센터는 이렇게 달라졌습니다</div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="num">+75<span>%</span></div>
+        <div class="label">신규 회원 유입률</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">+92<span>%</span></div>
+        <div class="label">재등록률</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">+95<span>%</span></div>
+        <div class="label">회원 관리 만족도</div>
+      </div>
+    </div>
+
+    <p class="desc" style="margin-top:14px; font-size:12px; color:#999;">* 라포 구독 센터 30곳 대상 설문 (2024년 8월 기준)</p>
+
+    <div class="copy-block" style="margin-top: 20px;">
+      <div class="copy-label">💬 회원 136명 설문 결과 (2024년 8월)</div>
+      <div class="body-copy">
+        재등록률 <em>92%</em> 상승.<br>
+        이건 강사가 갑자기 잘해진 게 아닙니다.<br>
+        대표님이 회원을 직접 챙기기 시작했기 때문입니다.<br><br>
+        PT 서비스 편의성 <em>+30%</em> · 커뮤니케이션 효율 <em>+35%</em> · 트레이너 신뢰도 <em>+35%</em><br>
+        <span style="font-size:12px;color:#999;">* 회원 136명 대상 설문 (2024년 8월 기준)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 6: FEATURES ── -->
+  <div class="section">
+    <div class="section-label"><span class="section-num">6</span> 라포의 핵심 기능</div>
+
+    <div class="copy-block">
+      <div class="copy-label">🔧 대표님 손에 쥐어주는 것들</div>
+      <div class="headline">라포가 대표님 손에 쥐어주는 것들</div>
+    </div>
+
+    <ul class="feature-list">
+      <li>
+        <div class="feature-icon">👁️</div>
+        <div>
+          <strong>강사별 성과 대시보드</strong>
+          누가 진짜 에이스인지, 누가 회원 불만을 쌓고 있는지 숫자로 보입니다. 직감이 아닌 데이터로 관리하세요.
+        </div>
+      </li>
+      <li>
+        <div class="feature-icon">💬</div>
+        <div>
+          <strong>회차별 자동 리뷰 수집</strong>
+          첫 수업·중간·마지막 수업 전, 설문이 아닌 수업 흐름 속에서 자연스럽게 리뷰를 받습니다. 환불 터지기 전에 대처하세요.
+        </div>
+      </li>
+      <li>
+        <div class="feature-icon">📅</div>
+        <div>
+          <strong>스케줄 자동 관리</strong>
+          회원이 원하는 시간에 직접 수업을 신청합니다. 카톡으로 일일이 조율하는 시간이 사라집니다. 트레이너는 신청 내역 확인 후 확정만 하면 끝.
+        </div>
+      </li>
+      <li>
+        <div class="feature-icon">📊</div>
+        <div>
+          <strong>취소 사유 데이터화</strong>
+          당일 취소 = 매출 손실. 왜 취소가 발생하는지 사유까지 기록되어 어떤 강사에게 취소가 몰리는지 한눈에 보입니다.
+        </div>
+      </li>
+      <li>
+        <div class="feature-icon">🤖</div>
+        <div>
+          <strong>AI 맞춤형 식단 관리</strong>
+          강사 실력 차이 없이 프리미엄 케어를 제공합니다. "AI 식단 관리 센터"로 마케팅 포인트도 선점하세요.
+        </div>
+      </li>
+      <li>
+        <div class="feature-icon">🔔</div>
+        <div>
+          <strong>자동 리마인드 시스템</strong>
+          자동 챗봇과 푸시 알림으로 수업 일정을 지속적으로 관리합니다. 노쇼와 당일 취소를 줄여드립니다.
+        </div>
+      </li>
+      <li>
+        <div class="feature-icon">💰</div>
+        <div>
+          <strong>매출 · 페이롤 자동 정산</strong>
+          엑셀 씨름, 강사와 수업 수 실랑이 끝. 정산 오류 없이 자동 계산. 행정 시간을 대폭 줄여드립니다.
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ── SECTION 7: COMPARE ── -->
+  <div class="section">
+    <div class="section-label"><span class="section-num">7</span> 왜 라포여야 하는가</div>
+
+    <div class="copy-block">
+      <div class="copy-label">📋 경쟁 솔루션과 비교</div>
+      <div class="headline">왜 라포여야 하는가</div>
+    </div>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th class="highlight">라포 (Rappo)</th>
+          <th>바디코디 / 브로제이</th>
+          <th>센티프</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>회차별 자동 리뷰 수집</td>
+          <td class="rappo-col"><span class="check">✓</span> 독보적</td>
+          <td><span class="cross">✕</span></td>
+          <td>별점만</td>
+        </tr>
+        <tr>
+          <td>강사 성과 분석 대시보드</td>
+          <td class="rappo-col"><span class="check">✓</span></td>
+          <td>결제·입장 중심</td>
+          <td><span class="cross">✕</span></td>
+        </tr>
+        <tr>
+          <td>취소 사유 데이터 분석</td>
+          <td class="rappo-col"><span class="check">✓</span></td>
+          <td>단순 처리</td>
+          <td><span class="cross">✕</span></td>
+        </tr>
+        <tr>
+          <td>AI 식단 관리</td>
+          <td class="rappo-col"><span class="check">✓</span></td>
+          <td><span class="cross">✕</span></td>
+          <td><span class="cross">✕</span></td>
+        </tr>
+        <tr>
+          <td>매출·페이롤 자동 정산</td>
+          <td class="rappo-col"><span class="check">✓</span></td>
+          <td>부분 지원</td>
+          <td><span class="cross">✕</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── SECTION 8: SOCIAL PROOF ── -->
+  <div class="section">
+    <div class="section-label"><span class="section-num">8</span> 실제 도입 센터들의 이야기</div>
+
+    <div class="copy-block">
+      <div class="copy-label">⭐ 전국 400개+ 센터의 선택</div>
+      <div class="headline">이미 400개가 넘는 센터가<br>라포로 운영하고 있습니다</div>
+      <div class="body-copy" style="margin-top:12px;">
+        전국 헬스장, PT센터 대표님들이<br>
+        강사에게 맡기던 센터를 <em>시스템으로 직접 통제</em>하기 시작했습니다.
+      </div>
+    </div>
+
+    <div class="quote-box" style="margin-top:20px;">
+      <p>
+        강사가 그만둔다고 해도 이제 겁나지 않아요.<br>
+        회원 데이터가 센터에 남아 있으니까요.
+      </p>
+      <div class="quote-source">— 라포 도입 센터 대표 실제 후기</div>
+    </div>
+
+    <h3 class="sub-title" style="margin-top:28px;">🚩 실제 도입 센터 후기 직접 확인하기</h3>
+    <p class="desc" style="margin-bottom:16px;">링크를 클릭하면 실제 센터 원장님과 트레이너분들의 생생한 후기를 확인하실 수 있습니다.</p>
+
+    <ul class="feature-list">
+      <li>
+        <div class="feature-icon" style="font-size:13px; width:36px; height:36px;">🏋️</div>
+        <div>
+          <strong>스포애니 — 대형 피트니스 센터 도입 후기</strong>
+          <a href="https://blog.naver.com/spoany29/223435492806" target="_blank" style="color:var(--blue); font-size:13px; display:block; margin-top:4px;">네이버 블로그 후기 보러가기 →</a>
+        </div>
+      </li>
+      <li>
+        <div class="feature-icon" style="font-size:13px; width:36px; height:36px;">💪</div>
+        <div>
+          <strong>비전휘트니스 — 회원 관리 변화 실제 경험</strong>
+          <a href="https://blog.naver.com/visionfitness10/224152449602" target="_blank" style="color:var(--blue); font-size:13px; display:block; margin-top:4px;">네이버 블로그 후기 보러가기 →</a>
+        </div>
+      </li>
+      <li>
+        <div class="feature-icon" style="font-size:13px; width:36px; height:36px;">🔥</div>
+        <div>
+          <strong>GYM90 — 인스타그램 실제 사용 후기</strong>
+          <a href="https://www.instagram.com/p/C7TFdkfvLwH/" target="_blank" style="color:var(--blue); font-size:13px; display:block; margin-top:4px;">인스타그램 후기 보러가기 →</a>
+        </div>
+      </li>
+      <li>
+        <div class="feature-icon" style="font-size:13px; width:36px; height:36px;">⭐</div>
+        <div>
+          <strong>휘트니스 피플 — 트레이너 & 원장님 후기</strong>
+          <a href="https://blog.naver.com/kylie_trainer/223965732307" target="_blank" style="color:var(--blue); font-size:13px; display:block; margin-top:4px;">네이버 블로그 후기 보러가기 →</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ── SECTION 9: CTA ── -->
+  <div class="cta-section">
+    <h2>지금 바로 무료 상담 신청하세요<br><span style="color:#6fa3ff;">24시간 안에 연락드립니다</span></h2>
+    <p>신청 후 라포 전문 상담사가 직접 1:1 무료 도입 상담을 진행합니다</p>
+    <a href="https://forms.gle/wQpkD7hRUHBVfJmb7" target="_blank" class="cta-btn">🔗 무료 도입 상담 신청하기</a>
+  </div>
+
+</div>
+</body>
+</html>
