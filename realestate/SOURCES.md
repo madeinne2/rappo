@@ -2,9 +2,9 @@
 
 | 대상 | dapt.kr (실거래 집계) | 호갱노노 | KB부동산 | 기타 |
 |---|---|---|---|---|
-| 유니온빌리지 | https://dapt.kr/apt/JoA023.html | 미확인 | 미확인 | 리치고 a9UgyRw |
-| 프리빌리지 1차 | https://dapt.kr/apt/JoA024.html | 미확인 | 미확인 | 리치고 a2qSjzc |
-| 프리빌리지 2차 | https://dapt.kr/apt/JoA064.html | 미확인 | 미확인 | 리치고 a6MBQvg |
+| 유니온빌리지 | https://dapt.kr/apt/JoA023.html | https://hogangnono.com/apt/8JVf2 | 미확인 | 리치고 a9UgyRw |
+| 프리빌리지 1차 | https://dapt.kr/apt/JoA024.html | https://hogangnono.com/apt/8JXd8 | 미확인 | 리치고 a2qSjzc |
+| 프리빌리지 2차 | https://dapt.kr/apt/JoA064.html | https://hogangnono.com/apt/8JW65 | 미확인 | 리치고 a6MBQvg |
 | 한림푸르지오 | https://dapt.kr/apt/JoA039.html (10/28 이후 미갱신) | https://hogangnono.com/apt/8JY32 | 미확인 | |
 | 성주동 단지 목록 | | https://hogangnono.com/region/4812312800/0/apt-list | | |
 | 대구 과학마을청아람 | https://dapt.kr/apt/EcA040.html | https://hogangnono.com/apt/b4i84 (25평 매매 /0/1, 전월세 /1/1, 페이지 내 `__HGNN_DATA__` JSON) | https://kbland.kr/c/29773 · API `api.kbland.kr/land-price/price/BasePrcInfoNew?단지기본일련번호=29773&면적일련번호=75110`(82A) / `113338`(83B) | 네이버 단지코드 109079 |
